@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "database-tablespace-relocation-runner"
+version = "1.0.0"
+description = "Online tablespace relocation state machine with WAL catch-up, atomic catalog cutover, rollback and crash acceptance."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Runner" }]
+dependencies = []
+
+[project.scripts]
+tsr = "tablespace_relocation.cli:main"
+
+[tool.setuptools]
+packages = ["tablespace_relocation"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
